@@ -142,7 +142,7 @@ ln -s /var/lib/docker/volumes/moodle-data/_data /moodle
 ## Start a Moodle container with persistent data storage.
 
 ```
-docker run -d --name moodle -p 80:8080 -p 443:8443 -v moodle-data:/bitnami/moodle --network moodle-network -e MOODLE_DATABASE_HOST=moodledb -e MOODLE_DATABASE_USER=moodle -e MOODLE_DATABASE_PASSWORD=kamisama123 -e MOODLE_DATABASE_NAME=moodle bitnami/moodle:latest
+docker run -d --name moodle -p 80:8080 -p 443:8443 -v moodle-data:/bitnami/moodle --network moodle-network -e "MOODLE_DATABASE_HOST=moodledb" -e "MOODLE_DATABASE_USER=moodle" -e "MOODLE_DATABASE_PASSWORD=yourpass" -e MOODLE_DATABASE_NAME=moodle bitnami/moodle:latest
 ```
 
 Here is the command output:
