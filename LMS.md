@@ -83,8 +83,15 @@ ln -s /var/lib/docker/volumes/mariadb-data/_data /mariadb
 ## Start a MariaDB container with persistent data storage.
 
 ```
-docker run -d --name moodledb -v mariadb-data:/var/lib/mysql --network moodle-network -e "MYSQL_ROOT_PASSWORD=YouRootPassword" -e "MYSQL_USER=YourMoodleUser" -e "MYSQL_PASSWORD=YourMySQLPassword" -e "MYSQL_DATABASE=moodle" mariadb
+docker run -d --name moodledb -v mariadb-data:/var/lib/mysql --network moodle-network -e "MYSQL_ROOT_PASSWORD=YouRootPassword" -e MYSQL_USER=YourMoodleUser -e "MYSQL_PASSWORD=YourMySQLPassword" -e "MYSQL_DATABASE=moodle" mariadb
 ```
+
+## Example
+
+```
+docker run -d --restart unless-stopped --name moodledb -v mariadb-data:/var/lib/mysql --network moodle-network -e "MYSQL_ROOT_PASSWORD=Password1234" -e MYSQL_USER=moodle -e "MYSQL_PASSWORD=Password1234" -e "MYSQL_DATABASE=moodle" mariadb
+```
+
 
 Here is the command output:
 `
@@ -143,6 +150,11 @@ ln -s /var/lib/docker/volumes/moodle-data/_data /moodle
 
 ```
 docker run -d --name moodle -p 80:8080 -p 443:8443 -v moodle-data:/bitnami/moodle --network moodle-network -e "MOODLE_DATABASE_HOST=moodledb" -e "MOODLE_DATABASE_USER=moodle" -e "MOODLE_DATABASE_PASSWORD=yourpass" -e MOODLE_DATABASE_NAME=moodle bitnami/moodle:latest
+```
+## Example
+
+```
+docker run -d --name moodle -p 80:8080 -p 443:8443 -v moodle-data:/bitnami/moodle --network moodle-network -e "MOODLE_DATABASE_HOST=moodledb" -e MOODLE_DATABASE_USER=moodle -e "MOODLE_DATABASE_PASSWORD=Password1234" -e "MOODLE_DATABASE_NAME=moodle" bitnami/moodle:latest
 ```
 
 Here is the command output:
