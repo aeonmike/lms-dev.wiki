@@ -83,7 +83,7 @@ ln -s /var/lib/docker/volumes/mariadb-data/_data /mariadb
 ## Start a MariaDB container with persistent data storage.
 
 ```
-docker run -d --name moodledb -v mariadb-data:/var/lib/mysql --network moodle-network -e "MYSQL_ROOT_PASSWORD=YouRootPassword" -e MYSQL_USER=YourMoodleUser -e "MYSQL_PASSWORD=YourMySQLPassword" -e "MYSQL_DATABASE=moodle" mariadb
+docker run -d --name moodledb -v mariadb-data:/var/lib/mysql --network moodle-network -e "MYSQL_ROOT_PASSWORD=YouRootPassword" -e "MYSQL_USER=YourMoodleUser" -e "MYSQL_PASSWORD=YourMySQLPassword" -e "MYSQL_DATABASE=moodle" mariadb
 ```
 
 Here is the command output:
